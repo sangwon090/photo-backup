@@ -35,8 +35,6 @@ fn main() {
         let from_path = Path::new(&from_path_str);
         let to_path = Path::new(&to_path_str);
 
-        println!("from: {from_path_str}, to: {to_path_str}");
-
         fs::copy(from_path, to_path).unwrap();
         *lock.files.entry(file.clone()).or_insert(false) = true;
         println!("[{}/{}] copied {file}", i + 1, lock.files.len());
